@@ -258,7 +258,7 @@ wire[8191:0] lsu_source1_data;
   //waveforms
   initial begin
     if ($test$plusargs("dump_waveforms")) begin
-      $vcdpluson(0,vgpr_tb);
+      $dumpfile("vgpr_tb.vcd"); $dumpvars(0, vgpr_tb); // Icarus port
       //$vcdpluson(<level>,scope,<signal>);
       //Lots of options for dumping waves
       //(both system calls and run time arguments)

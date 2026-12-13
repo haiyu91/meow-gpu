@@ -218,7 +218,7 @@ sgpr sgpr(
   //waveforms
   initial begin
     if ($test$plusargs("dump_waveforms")) begin
-      $vcdpluson(0,sgpr_tb);
+      $dumpfile("sgpr_tb.vcd"); $dumpvars(0, sgpr_tb); // Icarus port
       //$vcdpluson(<level>,scope,<signal>);
       //Lots of options for dumping waves
       //(both system calls and run time arguments)

@@ -304,7 +304,7 @@ exec exec0(
   //waveforms
   initial begin
     if ($test$plusargs("dump_waveforms")) begin
-      $vcdpluson(0,exec_tb);
+      $dumpfile("exec_tb.vcd"); $dumpvars(0, exec_tb); // Icarus port
       //$vcdpluson(<level>,scope,<signal>);
       //Lots of options for dumping waves
       //(both system calls and run time arguments)

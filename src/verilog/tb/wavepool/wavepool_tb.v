@@ -119,7 +119,7 @@ module wavepool_tb;
   //waveforms
   initial begin
     if ($test$plusargs("dump_waveforms")) begin
-      $vcdpluson(0,wavepool_tb);
+      $dumpfile("wavepool_tb.vcd"); $dumpvars(0, wavepool_tb); // Icarus port
       //$vcdpluson(<level>,scope,<signal>);
       //Lots of options for dumping waves
       //(both system calls and run time arguments)

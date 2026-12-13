@@ -204,7 +204,7 @@ module simf_tb;
   //waveforms
   initial begin
     if ($test$plusargs("dump_waveforms")) begin
-      $vcdpluson(0,simf_tb);
+      $dumpfile("simf_tb.vcd"); $dumpvars(0, simf_tb); // Icarus port
       //$vcdpluson(<level>,scope,<signal>);
       //Lots of options for dumping waves
       //(both system calls and run time arguments)
