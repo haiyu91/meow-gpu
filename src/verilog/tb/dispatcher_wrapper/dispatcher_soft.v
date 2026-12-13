@@ -1,28 +1,4 @@
-extern "C" int ScheduleWavefront();
-extern "C" void DescheduleWavefront(int cuid, int wfTag);
-extern "C" int getTotalWavefronts();
-extern "C" int getCuId();
-//extern "C" int getWgId();
-//extern "C" int getWfId();
-extern "C" int getWfTag();
-extern "C" int getWfCnt();
-extern "C" int getWfNumThrds();
-extern "C" int getVregBase();
-extern "C" int getVregSize();
-extern "C" int getSregBase();
-extern "C" int getSregSize();
-extern "C" int getLdsBase();
-extern "C" int getLdsSize();
-extern "C" int getSetVregs();
-extern "C" int getVregKey(int index, int thrd);
-extern "C" int getVregValue(int index, int thrd);
-extern "C" int getSetSregs();
-extern "C" int getSregKey(int index);
-extern "C" int getSregValue(int index);
-extern "C" void setVregValue(int cuid, int thrd, int vreg, int bitnum, int value);
-extern "C" void setSregValue(int cuid, int sreg, int bitnum, int value);
-extern "C" int getPC();
-
+////
 module dispatcher_soft (/*AUTOARG*/
    // Outputs
    dispatch2cu_wf_dispatch, dispatch2cu_wg_wf_count,
@@ -78,22 +54,22 @@ module dispatcher_soft (/*AUTOARG*/
 
    always @ (posedge clk) begin
       if (!rst) begin
-	     if (ScheduleWavefront()==1'b1) begin
+	     if ($c_ScheduleWavefront()==1'b1) begin
 	        #1;
             
-	        thrds		= getWfNumThrds();
-	        setVregs	= getSetVregs();
-	        setSregs	= getSetSregs();
-	        cuid		= getCuId();
+	        thrds		= $c_getWfNumThrds();
+	        setVregs	= $c_getSetVregs();
+	        setSregs	= $c_getSetSregs();
+	        cuid		= $c_getCuId();
 
 	        // set vregs
 	        for (x = 0; x < setVregs; x++) begin
-	           vregKey = getVregKey(x, 0);
+	           vregKey = $c_getVregKey(x, 0);
 	           for (y = 0; y < thrds; y++) begin
-		          vregVal = getVregValue(x, y);
+		          vregVal = $c_getVregValue(x, y);
 		          // set the vregister
 		          for(a = 0; a < 32; a++) begin
-		             setVregValue(cuid, y, vregKey, a, vregVal[a]);
+		             $c_setVregValue(cuid, y, vregKey, a, vregVal[a]);
 		             //DUT[cuid].vgpr0.reg_file.bank[y].word[vregKey].bits[a].dff_0.state = vregVal[a];
 		          end
 	           end
@@ -101,29 +77,29 @@ module dispatcher_soft (/*AUTOARG*/
 
 	        // set sregs
 	        for (z = 0; z < setSregs; z++) begin
-	           sregKey = getSregKey(z);
-	           sregVal = getSregValue(z);
+	           sregKey = $c_getSregKey(z);
+	           sregVal = $c_getSregValue(z);
 	           // set the sregister
 	           for(a = 0; a < 32; a++) begin
-		          setSregValue(cuid, sregKey, a, sregVal[a]);
+		          $c_setSregValue(cuid, sregKey, a, sregVal[a]);
 		          //DUT[cuid].sgpr0.sgpr_reg_file.word[sregKey].bits[a].dff_0.state = sregVal[a];
 	           end
 	        end
 
-	        dispatch2cu_vgpr_base_dispatch     <= getVregBase();
-	        dispatch2cu_sgpr_base_dispatch     <= getSregBase();
-	        dispatch2cu_lds_base_dispatch      <= getLdsBase();
-	        vregsize     <= getVregSize();
-	        sregsize     <= getSregSize();
-	        ldssize      <= getLdsSize();
-	        dispatch2cu_start_pc_dispatch      <= getPC();
-	        dispatch2cu_wf_size_dispatch       <= getWfNumThrds() - 1;
-	        dispatch2cu_wf_tag_dispatch        <= getWfTag();
-	        dispatch2cu_wg_wf_count            <= getWfCnt();
+	        dispatch2cu_vgpr_base_dispatch     <= $c_getVregBase();
+	        dispatch2cu_sgpr_base_dispatch     <= $c_getSregBase();
+	        dispatch2cu_lds_base_dispatch      <= $c_getLdsBase();
+	        vregsize     <= $c_getVregSize();
+	        sregsize     <= $c_getSregSize();
+	        ldssize      <= $c_getLdsSize();
+	        dispatch2cu_start_pc_dispatch      <= $c_getPC();
+	        dispatch2cu_wf_size_dispatch       <= $c_getWfNumThrds() - 1;
+	        dispatch2cu_wf_tag_dispatch        <= $c_getWfTag();
+	        dispatch2cu_wg_wf_count            <= $c_getWfCnt();
 
 	        for (m = 0; m < NUMOFCU; m++) begin
-	           // $display("CUID: %d",getCuId());
-	           if(m==getCuId()) dispatch2cu_wf_dispatch[m]  <= 1'b1;
+	           // $display("CUID: %d",$c_getCuId());
+	           if(m==$c_getCuId()) dispatch2cu_wf_dispatch[m]  <= 1'b1;
 	           else dispatch2cu_wf_dispatch[m] <= 1'b0;
 	           // $display("m: %d dispatch2cu_wf_dispatch: %d",m,dispatch2cu_wf_dispatch[m]);
 	        end
@@ -149,7 +125,7 @@ module dispatcher_soft (/*AUTOARG*/
    always @ (posedge clk) begin
       for(n=0; n<NUMOFCU; n++) begin
 	     if (cu2dispatch_wf_done[n]) begin
-	        DescheduleWavefront(n, cu2dispatch_wf_tag_done[((n * 15) + 14)-:15]); 	// cuid
+	        $c_DescheduleWavefront(n, cu2dispatch_wf_tag_done[((n * 15) + 14)-:15]); 	// cuid
          end
       end
    end

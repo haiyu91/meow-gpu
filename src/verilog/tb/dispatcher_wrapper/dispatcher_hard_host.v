@@ -1,15 +1,3 @@
-extern "C" int checkWgAvailable();
-extern "C" void prepareNextWg();
-extern "C" int hardDisGetWgId();
-extern "C" int hardDisGetWfCnt();
-extern "C" int hardDisGetWfNumThrds();
-extern "C" int hardDisGetVregSize();
-extern "C" int hardDisGetVregSizePerWf();
-extern "C" int hardDisGetSregSize()    ;
-extern "C" int hardDisGetSregSizePerWf();
-extern "C" int hardDisGetLdsSize();
-extern "C" int hardDisGetGdsSize();
-extern "C" int hardDisGetPc();
 
 
 module dispatcher_hard_host (/*AUTOARG*/
