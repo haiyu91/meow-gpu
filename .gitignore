@@ -1,1 +1,4 @@
 .project
+obj_dir/
+*.log
+__pycache__/

@@ -38,6 +38,21 @@ Notes:
   stack limit (`ulimit -s 65532`) if you see segfaults in `ivl`.
 - The VPI shim (`build/meow_shim.vpi`) is compiled automatically.
 
+### Verilator (alternative, much faster simulation)
+
+Requirements: Verilator ≥ 5.054, clang/clang++, python3, perl, make.
+
+```sh
+ulimit -s 65532                                  # 8 MB default stack is not enough
+./scripts/iverilog-port/build_verilator.sh       # full GPU → src/verilog/obj_dir/build/meow_verilator
+cd src/verilog && ./obj_dir/build/meow_verilator +KILLTIME=60000
+```
+
+Verilator cannot bind runtime-registered VPI system functions, so the same
+`$c_*` helper calls are bound through DPI-C instead: `gen_shim.py` also
+emits `dpi_imports.v` (import declarations) and `dpi_shim.c` (`extern "C"`
+wrappers around the original `wave.c`/`tracemon.c` helpers).
+
 ## Running
 
 ```sh
